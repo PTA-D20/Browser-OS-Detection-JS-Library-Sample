@@ -72,7 +72,7 @@
 <!-- UAParser.js MIT v1.x -->
 <!-- ========================================= -->
 
-<script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.39/dist/ua-parser.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.39/dist/ua-parser.min.js"></script> -->
 
 <!-- ========================================= -->
 <!-- Bowser -->
@@ -110,24 +110,24 @@
   // UAParser.js (MIT v1.x)
   // ============================================
 
-  try {
+  <!-- try { -->
 
-    const parser = new UAParser();
+    <!-- const parser = new UAParser(); -->
 
-    results.uaParser = parser.getResult();
+    <!-- results.uaParser = parser.getResult(); -->
 
-    document.getElementById("uaparser").textContent =
-      JSON.stringify(results.uaParser, null, 2);
+    <!-- document.getElementById("uaparser").textContent = -->
+      <!-- JSON.stringify(results.uaParser, null, 2); -->
 
-  } catch (err) {
+  <!-- } catch (err) { -->
 
-    results.uaParser = {
-      error: err.stack
-    };
+    <!-- results.uaParser = { -->
+      <!-- error: err.stack -->
+    <!-- }; -->
 
-    document.getElementById("uaparser").textContent =
-      err.stack;
-  }
+    <!-- document.getElementById("uaparser").textContent = -->
+      <!-- err.stack; -->
+  <!-- } -->
 
 
   // ============================================
