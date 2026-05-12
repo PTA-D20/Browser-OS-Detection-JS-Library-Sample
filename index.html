@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browser Detection Test</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    pre {
+      background: #f3f3f3;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .block {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Browser / OS Detection Test</h1>
+
+<button id="exportBtn">
+  Export Results To TXT
+</button>
+
+<div class="block">
+  <h2>Raw User-Agent</h2>
+  <pre id="ua"></pre>
+</div>
+
+<div class="block">
+  <h2>UAParser.js (MIT v1.x)</h2>
+  <pre id="uaparser"></pre>
+</div>
+
+<div class="block">
+  <h2>Bowser</h2>
+  <pre id="bowser"></pre>
+</div>
+
+<div class="block">
+  <h2>my-ua-parser</h2>
+  <pre id="myuaparser"></pre>
+</div>
+
+<div class="block">
+  <h2>platform.js</h2>
+  <pre id="platform"></pre>
+</div>
+
+<!-- ========================================= -->
+<!-- UAParser.js MIT v1.x -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.39/dist/ua-parser.min.js"></script>
+
+<!-- ========================================= -->
+<!-- Bowser -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bowser@2.11.0/es5.js"></script>
+
+<!-- ========================================= -->
+<!-- my-ua-parser -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/my-ua-parser/dist/ua-parser.min.js"></script>
+
+<!-- ========================================= -->
+<!-- platform.js -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/platform@1.3.6/platform.min.js"></script>
+
+<script>
+
+  const results = {};
+
+  // ============================================
+  // Raw UA
+  // ============================================
+
+  results.rawUA = navigator.userAgent;
+
+  document.getElementById("ua").textContent =
+    results.rawUA;
+
+
+  // ============================================
+  // UAParser.js (MIT v1.x)
+  // ============================================
+
+  try {
+
+    const parser = new UAParser();
+
+    results.uaParser = parser.getResult();
+
+    document.getElementById("uaparser").textContent =
+      JSON.stringify(results.uaParser, null, 2);
+
+  } catch (err) {
+
+    results.uaParser = {
+      error: err.stack
+    };
+
+    document.getElementById("uaparser").textContent =
+      err.stack;
+  }
+
+
+  // ============================================
+  // Bowser
+  // ============================================
+
+  try {
+
+    const B = window.Bowser || window.bowser;
+
+    const parser = B.getParser(window.navigator.userAgent);
+
+    results.bowser = {
+      browserName: parser.getBrowserName(),
+      browserVersion: parser.getBrowserVersion(),
+      osName: parser.getOSName(),
+      osVersion: parser.getOSVersion(),
+      platformType: parser.getPlatformType(),
+      engineName: parser.getEngineName()
+    };
+
+    document.getElementById("bowser").textContent =
+      JSON.stringify(results.bowser, null, 2);
+
+  } catch (err) {
+
+    results.bowser = {
+      error: err.stack
+    };
+
+    document.getElementById("bowser").textContent =
+      err.stack;
+  }
+
+
+  // ============================================
+  // my-ua-parser
+  // ============================================
+
+  try {
+
+    const parser = new UAParser();
+
+    results.myUAParser = parser.getResult();
+
+    document.getElementById("myuaparser").textContent =
+      JSON.stringify(results.myUAParser, null, 2);
+
+  } catch (err) {
+
+    results.myUAParser = {
+      error: err.stack
+    };
+
+    document.getElementById("myuaparser").textContent =
+      err.stack;
+  }
+
+
+  // ============================================
+  // platform.js
+  // ============================================
+
+  try {
+
+    results.platform = {
+      description: platform.description,
+      name: platform.name,
+      version: platform.version,
+      os: platform.os,
+      product: platform.product,
+      manufacturer: platform.manufacturer,
+      layout: platform.layout
+    };
+
+    document.getElementById("platform").textContent =
+      JSON.stringify(results.platform, null, 2);
+
+  } catch (err) {
+
+    results.platform = {
+      error: err.stack
+    };
+
+    document.getElementById("platform").textContent =
+      err.stack;
+  }
+
+
+  // ============================================
+  // Export TXT
+  // ============================================
+
+  document.getElementById("exportBtn")
+    .addEventListener("click", () => {
+
+      let text = "";
+
+      text += "Raw User-Agent Result:\n";
+      text += JSON.stringify(results.rawUA, null, 2);
+      text += "\n\n---\n\n";
+
+      text += "UAParser.js Result:\n";
+      text += JSON.stringify(results.uaParser, null, 2);
+      text += "\n\n---\n\n";
+
+      text += "Bowser Result:\n";
+      text += JSON.stringify(results.bowser, null, 2);
+      text += "\n\n---\n\n";
+
+      text += "my-ua-parser Result:\n";
+      text += JSON.stringify(results.myUAParser, null, 2);
+      text += "\n\n---\n\n";
+
+      text += "platform.js Result:\n";
+      text += JSON.stringify(results.platform, null, 2);
+
+      const blob = new Blob(
+        [text],
+        { type: "text/plain" }
+      );
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = "browser-detection-results.txt";
+
+      document.body.appendChild(a);
+
+      a.click();
+
+      document.body.removeChild(a);
+
+      URL.revokeObjectURL(url);
+    });
+
+</script>
+
+</body>
+</html>
